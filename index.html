@@ -66,7 +66,20 @@ async function saveOnlineOrder(order){
  return id;
 }
 const rupiah=n=>'Rp '+n.toLocaleString('id-ID');
-function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===active?'active':''}" onclick="setCat(${JSON.stringify(c)})">${c}</button>`).join('')}
+function renderCats(){
+ const el=document.getElementById('cats');
+ el.innerHTML=cats.map(c=>
+  `<button type="button"
+   class="${c===active?'active':''}"
+   data-category="${encodeURIComponent(c)}">${c}</button>`
+ ).join('');
+
+ el.onclick=function(event){
+  const button=event.target.closest('button[data-category]');
+  if(!button)return;
+  setCat(decodeURIComponent(button.dataset.category));
+ };
+}
 function setCat(c){active=c;renderCats();renderMenu()}
 function renderMenu(){let q=document.getElementById('search').value.trim().toLowerCase();let list=menus.filter(m=>(active==='Semua'||m.cat===active)&&(`${m.name} ${m.desc} ${m.cat}`).toLowerCase().includes(q));document.getElementById('countMenu').textContent=list.length+' menu';document.getElementById('menu').innerHTML=list.map(m=>`<article class="card"><div class="photo"><img loading="lazy" src="${m.img}" alt="${m.name}"></div><div class="info"><h4>${m.name}</h4><p>${m.desc}</p><div class="buyrow"><span class="price">${rupiah(m.price)}</span><button class="add" aria-label="Tambah ${m.name}" onclick="add(${menus.indexOf(m)})">+</button></div></div></article>`).join('')||'<div class="empty">Menu tidak ditemukan. Coba kata kunci lain.</div>'}
 function add(i){let f=cart.find(x=>x.name===menus[i].name);if(f)f.qty++;else cart.push({...menus[i],qty:1});updateCart()}
