@@ -1,1 +1,1 @@
-{"buildCommand":"npm run build","headers":[{"headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}],"source":"/(.*)"}],"outputDirectory":"."}
+{"buildCommand": "npm run build", "outputDirectory": ".", "headers": [{"source": "/((?!.*\\.(?:png|jpg|jpeg|ico)$).*)", "headers": [{"key": "Cache-Control", "value": "no-cache, must-revalidate"}]}]}

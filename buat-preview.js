@@ -20,8 +20,8 @@ const sharp = require('sharp');
 
   await sharp(bg)
     .composite([{ input: logoOg, left: Math.round((1200 - meta.width) / 2), top: 36 }])
-    .png()
-    .toFile('og-image.png');
+    .jpeg({ quality: 88 })
+    .toFile('og-image.jpg');
 
   const logoIkon = await sharp(logoBuf).trim().resize({ width: 460 }).png().toBuffer();
   const metaIkon = await sharp(logoIkon).metadata();
@@ -31,5 +31,5 @@ const sharp = require('sharp');
     .png()
     .toFile('ikon.png');
 
-  console.log('og-image.png dan ikon.png dibuat');
+  console.log('og-image.jpg dan ikon.png dibuat');
 })();
