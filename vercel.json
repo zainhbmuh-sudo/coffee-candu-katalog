@@ -1,1 +1,1 @@
-{"headers":[{"headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}],"source":"/(.*)"}]}
+{"buildCommand":"npm run build","headers":[{"headers":[{"key":"Cache-Control","value":"no-cache, must-revalidate"}],"source":"/(.*)"}],"outputDirectory":"."}
