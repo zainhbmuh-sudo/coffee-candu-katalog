@@ -463,7 +463,7 @@ function gambarBayar(){
 function bukaStatus(){$('stModal').classList.add('open');for(const k in mulaiAksi)delete mulaiAksi[k];gambarStatus();cekStatus()}
 function tutupStatus(){$('stModal').classList.remove('open')}
 setInterval(cekStatus,8000);document.addEventListener('visibilitychange',cekStatus);
-let jam={buka:'16:00',tutup:'23:00',libur:false};
+let jam={buka:'14:00',tutup:'23:00',libur:false};
 try{jam={...jam,...JSON.parse(localStorage.getItem('candu_jam'))}}catch(e){}
 function sedangBuka(){if(jam.libur)return false;
  const s=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Makassar'}).format(new Date());
