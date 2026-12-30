@@ -113,7 +113,7 @@ textarea.customer{resize:vertical;min-height:60px;font:inherit;font-size:14px}
 <label class="label" for="waktu">Waktu</label><select id="waktu"><option>Sekarang</option><option>15 menit lagi</option><option>30 menit lagi</option><option>1 jam lagi</option></select>
 <label class="label" for="nama">Nama pemesan</label><input class="customer" id="nama" placeholder="Masukkan nama kamu" autocomplete="name">
 <label class="label" for="telp">Nomor WhatsApp</label><input class="customer" id="telp" type="tel" inputmode="numeric" placeholder="08…" autocomplete="tel">
-<label class="label" for="memberWa">Nomor WhatsApp Member (opsional)</label><input class="customer" id="memberWa" type="tel" inputmode="numeric" placeholder="Kosongkan bila sama dengan nomor di atas" autocomplete="tel"> <p class="note">Member Candu: beli 9 gratis 1 (satu stamp per transaksi minimal Rp8.000, termasuk pesanan online). Syarat jadi member: daftar dengan nomor WhatsApp dan wajib follow Instagram Coffee Candu.</p> <button class="btn full" type="button" onclick="daftarMember()">Daftar Member</button> <label class="label" for="pesan">Catatan (opsional)</label><textarea class="customer" id="pesan" maxlength="140"></textarea>
+<label class="label" for="memberWa">Nomor WhatsApp Member (opsional)</label><input class="customer" id="memberWa" type="tel" inputmode="numeric" placeholder="Kosongkan bila sama dengan nomor di atas" autocomplete="tel"> <p class="note">Member Candu: beli 9 gratis 1 (satu stamp per transaksi minimal Rp8.000, termasuk pesanan online). Syarat jadi member: daftar dengan nomor WhatsApp dan wajib follow Instagram <a href="https://www.instagram.com/coffee.candu_/" target="_blank" rel="noopener">@coffee.candu_</a>.</p> <button class="btn full" type="button" onclick="daftarMember()">Daftar Member</button> <label class="label" for="pesan">Catatan (opsional)</label><textarea class="customer" id="pesan" maxlength="140"></textarea>
 <div class="total"><span>Total</span><span id="sheetTotal"></span></div>
 <p class="note">Langkah berikutnya: bayar dengan QRIS, lalu konfirmasi lewat WhatsApp.</p>
 <div id="tutupInfo" role="status"></div>
@@ -162,7 +162,7 @@ let menus=[
 {name:"Paket 2 - 2 Kopsu",price:20000,cat:"Combo",desc:"Hemat 6.000",img:"https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=500"}
 ];
 const WA='https://wa.me/62895700714739';
-function daftarMember(){const nama=($('nama')&&$('nama').value.trim())||'';const nomor=(($('memberWa')&&$('memberWa').value)||($('telp')&&$('telp').value)||'').trim();const teks=['Halo Coffee Candu, saya mau daftar jadi Member Candu.','','Nama: '+(nama||'(isi nama)'),'Nomor WhatsApp: '+(nomor||'(isi nomor WhatsApp)'),'','Saya sudah follow Instagram Coffee Candu.'].join('\n');window.open(WA+'?text='+encodeURIComponent(teks),'_blank')}
+function daftarMember(){const nama=($('nama')&&$('nama').value.trim())||'';const nomor=(($('memberWa')&&$('memberWa').value)||($('telp')&&$('telp').value)||'').trim();const teks=['Halo Coffee Candu, saya mau daftar jadi Member Candu.','','Nama: '+(nama||'(isi nama)'),'Nomor WhatsApp: '+(nomor||'(isi nomor WhatsApp)'),'','Saya sudah follow Instagram @coffee.candu_.'].join('\n');window.open(WA+'?text='+encodeURIComponent(teks),'_blank')}
 const SB_URL='https://kdeuxwhkwcyzyihmwgul.supabase.co', SB_KEY='sb_publishable_u0IBV2sBY4XHHNi1DAmoNA_mTQ12UJC';
 const sbHeaders={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
 let cart=[],active='Semua',cats=[];
